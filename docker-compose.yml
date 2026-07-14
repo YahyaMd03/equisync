@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eqsync-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: eqsync
+      POSTGRES_PASSWORD: eqsync
+      POSTGRES_DB: eqsync
+    volumes:
+      - eqsync_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eqsync -d eqsync"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  eqsync_pg_data:
