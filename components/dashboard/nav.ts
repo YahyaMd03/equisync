@@ -1,4 +1,9 @@
-import { LayoutDashboard, Link2, type LucideIcon } from "lucide-react";
+import {
+  Briefcase,
+  LayoutDashboard,
+  Link2,
+  type LucideIcon,
+} from "lucide-react";
 
 export type DashboardNavItem = {
   label: string;
@@ -16,5 +21,10 @@ export const dashboardNavItems: DashboardNavItem[] = [
     label: "Broker Connections",
     href: "/dashboard/brokers",
     icon: Link2,
+  },
+  {
+    label: "Holdings",
+    href: "/dashboard/holdings",
+    icon: Briefcase,
   },
 ];

@@ -11,6 +11,7 @@ export {
 } from "./schemas";
 
 export type {
+  BrokerConnectionPublic,
   BrokerConnectionRecord,
   BrokerConnectionRepository,
   CreateBrokerConnectionInput,

@@ -12,15 +12,21 @@ import {
 import { SUPPORTED_BROKERS } from "@/lib/brokers/catalog";
 import { BrokerCard } from "./broker-card";
 
-export function ConnectBrokerDialog() {
+type ConnectBrokerDialogProps = {
+  triggerLabel?: string;
+};
+
+export function ConnectBrokerDialog({
+  triggerLabel = "Connect Broker",
+}: ConnectBrokerDialogProps) {
   return (
     <Dialog>
       <DialogTrigger
         render={
-          <Button className="bg-[#8ff5ff]/15 font-heading font-bold text-[#8ff5ff] hover:bg-[#8ff5ff]/25" />
+          <Button className="bg-eq-primary/15 font-heading font-bold text-eq-primary hover:bg-eq-primary/25" />
         }
       >
-        Connect Broker
+        {triggerLabel}
       </DialogTrigger>
       <DialogContent className="max-w-lg border-eq-outline-variant/40 bg-eq-surface-container text-eq-secondary sm:max-w-lg">
         <DialogHeader>

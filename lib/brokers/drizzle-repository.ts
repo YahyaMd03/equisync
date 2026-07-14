@@ -70,6 +70,41 @@ export const drizzleBrokerConnectionRepository: BrokerConnectionRepository = {
     return row ? toRecord(row) : null;
   },
 
+  async findByIdForUser(
+    id: string,
+    userId: string,
+  ): Promise<BrokerConnectionRecord | null> {
+    const [row] = await db
+      .select()
+      .from(brokerConnection)
+      .where(
+        and(eq(brokerConnection.id, id), eq(brokerConnection.userId, userId)),
+      )
+      .limit(1);
+
+    return row ? toRecord(row) : null;
+  },
+
+  async findByUserBrokerAccount(
+    userId: string,
+    broker: Broker,
+    brokerAccountId: string,
+  ): Promise<BrokerConnectionRecord | null> {
+    const [row] = await db
+      .select()
+      .from(brokerConnection)
+      .where(
+        and(
+          eq(brokerConnection.userId, userId),
+          eq(brokerConnection.broker, broker),
+          eq(brokerConnection.brokerAccountId, brokerAccountId),
+        ),
+      )
+      .limit(1);
+
+    return row ? toRecord(row) : null;
+  },
+
   async create(
     input: CreateBrokerConnectionInput,
   ): Promise<BrokerConnectionRecord> {
@@ -116,6 +151,17 @@ export const drizzleBrokerConnectionRepository: BrokerConnectionRepository = {
     const deleted = await db
       .delete(brokerConnection)
       .where(eq(brokerConnection.id, id))
+      .returning({ id: brokerConnection.id });
+
+    return deleted.length > 0;
+  },
+
+  async removeForUser(id: string, userId: string): Promise<boolean> {
+    const deleted = await db
+      .delete(brokerConnection)
+      .where(
+        and(eq(brokerConnection.id, id), eq(brokerConnection.userId, userId)),
+      )
       .returning({ id: brokerConnection.id });
 
     return deleted.length > 0;

@@ -8,8 +8,8 @@ type EmptyStateProps = {
 export function BrokersEmptyState({ action }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-eq-outline-variant/50 bg-eq-surface-container-low/50 px-6 py-16 text-center">
-      <div className="mb-4 flex size-12 items-center justify-center rounded-full border border-[#8ff5ff]/20 bg-[#8ff5ff]/10">
-        <Link2 className="size-5 text-[#8ff5ff]" />
+      <div className="mb-4 flex size-12 items-center justify-center rounded-full border border-eq-primary/20 bg-eq-primary/10">
+        <Link2 className="size-5 text-eq-primary" />
       </div>
       <h2 className="font-heading text-lg font-bold text-eq-secondary">
         No brokers connected

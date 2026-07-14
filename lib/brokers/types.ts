@@ -18,6 +18,18 @@ export type BrokerConnectionRecord = z.infer<
   typeof brokerConnectionRecordSchema
 >;
 
+/** Safe connection shape for UI — never includes encrypted secrets. */
+export type BrokerConnectionPublic = {
+  id: string;
+  broker: Broker;
+  brokerAccountId: string;
+  displayName: string | null;
+  status: ConnectionStatus;
+  tokenExpiresAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 /**
  * Port for broker connection persistence.
  * Concrete adapters (e.g. Drizzle) implement this interface.
@@ -29,6 +41,15 @@ export interface BrokerConnectionRepository {
     broker: Broker,
   ): Promise<BrokerConnectionRecord[]>;
   findById(id: string): Promise<BrokerConnectionRecord | null>;
+  findByIdForUser(
+    id: string,
+    userId: string,
+  ): Promise<BrokerConnectionRecord | null>;
+  findByUserBrokerAccount(
+    userId: string,
+    broker: Broker,
+    brokerAccountId: string,
+  ): Promise<BrokerConnectionRecord | null>;
   create(input: CreateBrokerConnectionInput): Promise<BrokerConnectionRecord>;
   update(
     id: string,
@@ -39,4 +60,5 @@ export interface BrokerConnectionRepository {
     status: ConnectionStatus,
   ): Promise<BrokerConnectionRecord | null>;
   remove(id: string): Promise<boolean>;
+  removeForUser(id: string, userId: string): Promise<boolean>;
 }

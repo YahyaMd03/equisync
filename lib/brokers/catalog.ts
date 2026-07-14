@@ -20,7 +20,7 @@ export const SUPPORTED_BROKERS: readonly SupportedBroker[] = [
     name: "Zerodha",
     description:
       "Connect your Zerodha trading account to sync holdings and place orders.",
-    availability: "coming_soon",
+    availability: "available",
   },
   {
     id: "dhan",
