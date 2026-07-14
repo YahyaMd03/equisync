@@ -5,6 +5,7 @@ import {
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
+import { brokerConnection } from "./broker-connections";
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -69,6 +70,7 @@ export const verification = pgTable("verification", {
 export const userRelations = relations(user, ({ many }) => ({
   sessions: many(session),
   accounts: many(account),
+  brokerConnections: many(brokerConnection),
 }));
 
 export const sessionRelations = relations(session, ({ one }) => ({

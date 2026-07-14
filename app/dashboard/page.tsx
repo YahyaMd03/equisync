@@ -1,8 +1,6 @@
-import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-import { SignOutButton } from "@/components/sign-out-button";
 
 export default async function DashboardPage() {
   const session = await auth.api.getSession({
@@ -16,18 +14,8 @@ export default async function DashboardPage() {
   const { user } = session;
 
   return (
-    <main className="min-h-full px-6 py-16">
+    <main className="px-6 py-10 md:px-10">
       <div className="mx-auto max-w-3xl space-y-10">
-        <header className="flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="font-heading text-2xl font-bold tracking-tighter text-[#8ff5ff]"
-          >
-            EquiSynth
-          </Link>
-          <SignOutButton />
-        </header>
-
         <section className="space-y-4">
           <h1 className="font-heading text-3xl font-bold tracking-tight text-eq-secondary">
             Dashboard

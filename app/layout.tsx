@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${manrope.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0e0e0f] text-[#e3e2e3] font-sans selection:bg-[#8ff5ff] selection:text-[#005d63] overflow-x-hidden">
+      <body className="min-h-dvh bg-eq-surface text-eq-secondary font-sans selection:bg-eq-primary selection:text-eq-on-primary overflow-x-hidden">
         {children}
       </body>
     </html>
